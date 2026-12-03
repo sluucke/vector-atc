@@ -21,9 +21,12 @@ function Stat({ label, value }: { label: string; value: string }) {
 export default function AirportContextHeader({
   meta,
   departures,
+  stations,
 }: {
   meta: AirportMeta;
   departures: Departure[];
+  /** Spoken names of the aerodromes, for the METAR reader. */
+  stations: Record<string, string>;
 }) {
   return (
     <div className="shrink-0 flex items-center gap-5 h-14 px-4 bg-content border-b border-line">
@@ -57,7 +60,7 @@ export default function AirportContextHeader({
 
       <PhraseologyDialog meta={meta} departures={departures} />
       <TrafficCircuitDialog runways={meta.runways} />
-      <MetarDialog meta={meta} />
+      <MetarDialog icao={meta.icao} stations={stations} />
 
       <div className="ml-auto flex items-center gap-6">
         <Stat label="AD ELEV" value={meta.elevation} />

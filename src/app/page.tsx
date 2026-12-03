@@ -1,7 +1,8 @@
 import { Navigation } from "lucide-react";
 import AirportPicker, { type AirportCard } from "@/components/airport/AirportPicker";
 import HomeBackground from "@/components/backgrounds/HomeBackground";
-import { getAllAirports, getCharts, getProcedures } from "@/lib/content";
+import MetarDialog from "@/components/reference/MetarDialog";
+import { getAllAirports, getCharts, getProcedures, getStationNames } from "@/lib/content";
 
 export default function HomePage() {
   const airports: AirportCard[] = getAllAirports().map((meta) => {
@@ -39,6 +40,9 @@ export default function HomePage() {
               HELPER · IVAO
             </span>
           </span>
+          <div className="ml-auto">
+            <MetarDialog variant="home" stations={getStationNames()} />
+          </div>
         </header>
 
         <div className="mt-12 sm:mt-20 max-w-2xl">

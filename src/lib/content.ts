@@ -41,6 +41,16 @@ export function getAirportCodes(): string[] {
     .map((entry) => entry.name);
 }
 
+/**
+ * What each aerodrome is called on the frequency: the city, the first part of
+ * its published name ("Brasília / Presidente Juscelino Kubitschek" is BRASÍLIA).
+ */
+export function getStationNames(): Record<string, string> {
+  return Object.fromEntries(
+    getAllAirports().map((meta) => [meta.icao, meta.name.split(/[/—-]/)[0].trim()])
+  );
+}
+
 export function getAirportMeta(icao: string): AirportMeta | null {
   const file = path.join(CONTENT_DIR, icao.toUpperCase(), "meta.json");
   if (!fs.existsSync(file)) return null;

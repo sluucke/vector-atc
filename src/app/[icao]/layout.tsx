@@ -12,6 +12,7 @@ import { MobilePaneProvider, PaneTabs } from "@/components/layout/MobilePanes";
 import {
   getAirportCodes,
   getAirportMeta,
+  getStationNames,
   getAllAirports,
   getCharts,
   getProcedures,
@@ -68,7 +69,7 @@ export default async function AirportLayout(props: LayoutProps<"/[icao]">) {
               availableIcaos={getAirportCodes()}
               currentIcao={meta.icao}
             />
-            <AirportContextHeader meta={meta} departures={departures} />
+            <AirportContextHeader meta={meta} departures={departures} stations={getStationNames()} />
             <AirportOpsStrip
               transitionAltitude={meta.operational?.transitionAltitude}
             />
