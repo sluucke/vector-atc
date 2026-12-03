@@ -103,6 +103,12 @@ Em `src/lib/ops/`, sem interface, testáveis isoladamente:
   ressalva em vez de erro. Também confere RVSM e VFR.
 - `rpl.ts`: resume os planos regulares de um par de aeródromos.
 - `notam.ts`, `metar.ts`: AISWEB com cache.
+- `metar-decode.ts`: separa um METAR ou SPECI em grupos, sem rede. Grupo fora
+  do formato volta como não reconhecido, nunca interpretado por aproximação.
+  `src/lib/reference/metar-reading.ts` transforma os grupos na fraseologia da
+  ICA 105-12 (Fraseologia VOLMET), em português e inglês; o que a ICA não
+  cobre (NOSIG, RMK, ajuste em polegadas) é explicado mas fica fora da leitura.
+  `npm test` confere a leitura contra os exemplos impressos na própria ICA.
 
 Em `src/lib/ivao/`:
 

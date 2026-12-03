@@ -49,6 +49,9 @@ Portuguese.*
   carta por posição (TWR, APP, GND...).
 - **Referência rápida**: fraseologia padrão por fase do voo (PT-BR e EN-US),
   circuito de tráfego e link para o MOPS da TMA.
+- **Leitor de METAR**: cole um METAR ou SPECI e veja a leitura por extenso na
+  fraseologia da ICA 105-12 do DECEA (PT-BR e EN-US), com o significado de
+  cada grupo e o teto.
 - Funciona em celular, tablet e desktop, com tema claro e escuro.
 
 <table>
@@ -118,7 +121,7 @@ opcionais:
 | `npm run build` | Build de produção |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Checagem de tipos do TypeScript |
-| `npm test` | Casos da verificação de nível de cruzeiro |
+| `npm test` | Casos do nível de cruzeiro e da leitura de METAR |
 | `npm run data:pull` | Baixa o release de dados mais recente (o `build` já roda) |
 | `npm run data:pull -- --from <dir>` | Usa um pacote local gerado no repositório de dados |
 | `npm run check:airways` | Confere o AIP lido contra os planos da CGNA |

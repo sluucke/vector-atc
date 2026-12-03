@@ -35,7 +35,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "tsx scripts/check-cruise-levels.ts",
+    "test": "tsx scripts/check-cruise-levels.ts && tsx scripts/check-metar.ts",
     "pretest": "npm run data:pull -- --if-missing",
     "data:pull": "tsx scripts/pull-data.ts",
     "check:airways": "tsx scripts/check-airways.ts",

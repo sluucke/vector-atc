@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MapPin, BookOpen } from "lucide-react";
+import MetarDialog from "@/components/reference/MetarDialog";
 import PhraseologyDialog, { type Departure } from "@/components/reference/PhraseologyDialog";
 import RunwaySelect from "./RunwaySelect";
 import TrafficCircuitDialog from "@/components/reference/TrafficCircuitDialog";
@@ -56,6 +57,7 @@ export default function AirportContextHeader({
 
       <PhraseologyDialog meta={meta} departures={departures} />
       <TrafficCircuitDialog runways={meta.runways} />
+      <MetarDialog meta={meta} />
 
       <div className="ml-auto flex items-center gap-6">
         <Stat label="AD ELEV" value={meta.elevation} />
